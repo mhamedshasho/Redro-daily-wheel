@@ -1,11 +1,48 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f6fc">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#d71920">
 <meta name="description" content="عجلة يومية لطيفة تساعدك تختار خطوتك القادمة."><title>شو خطتنا اليوم؟ — Redro Daily Wheel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#242238;--muted:#817f94;--purple:#6755d8;--paper:#fff;--bg:#f7f6fc;--line:#eeecf5;--shadow:0 22px 65px #32265b12}*{box-sizing:border-box}html{min-height:100%;overflow-x:hidden}body{margin:0;min-height:100vh;min-height:100svh;padding:28px 18px max(34px,env(safe-area-inset-bottom));background:var(--bg);font-family:Cairo,system-ui,sans-serif;color:var(--ink);overflow-x:hidden}button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible{outline:3px solid #9b8cf0;outline-offset:3px}.shell{width:min(1080px,100%);margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{display:flex;align-items:center;gap:11px;font-weight:800}.brand-mark{width:39px;height:39px;border-radius:13px;background:#6755d8;display:grid;place-items:center;color:white;font-size:20px;box-shadow:0 7px 18px #7661e84a}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:1px;direction:ltr;text-align:right}.sound-toggle{border:1px solid var(--line);background:#ffffffc9;border-radius:99px;padding:9px 14px;color:#656177;font-size:12px;font-weight:700;display:flex;gap:8px;align-items:center;transition:.2s}.sound-toggle:hover{border-color:#d6cffd;background:white}.layout{display:grid;grid-template-columns:1fr .9fr;gap:24px;align-items:center}.intro{padding:10px 5px 24px}.eyebrow{display:inline-flex;align-items:center;gap:9px;background:#eeeaff;border:1px solid #e2dcff;color:#6752d2;border-radius:99px;padding:7px 13px;font-size:12px;font-weight:700}.dot{width:7px;height:7px;border-radius:50%;background:#8c78fa;box-shadow:0 0 0 4px #dcd5ff}h1{font-size:clamp(36px,5.2vw,58px);line-height:1.25;letter-spacing:-1.5px;margin:20px 0 10px;font-weight:800}h1 span{color:var(--purple)}.lead{max-width:470px;color:var(--muted);line-height:2;font-size:15px;margin:0 0 23px}.card{background:#ffffffed;border:1px solid #ebe9f3;border-radius:25px;box-shadow:var(--shadow);padding:22px}.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}.card h2{font-size:17px;margin:0;font-weight:800}.sub{font-size:12px;color:var(--muted);margin:0 0 15px}.count{font-size:11px;color:#8c89a0;background:#f5f3fc;border-radius:99px;padding:5px 9px}.textarea{width:100%;min-height:143px;resize:vertical;border:1px solid var(--line);border-radius:15px;padding:12px 14px;background:#fdfcff;color:var(--ink);font-size:13px;line-height:2;outline:none;transition:.2s}.textarea:focus{border-color:#aa9cf6;box-shadow:0 0 0 4px #f0edff}.note{font-size:10px;color:#9b99aa;margin:7px 2px 0}.actions{display:flex;gap:9px;margin-top:13px}.quiet-btn{flex:1;border:1px solid var(--line);border-radius:12px;background:white;color:#625f77;padding:10px 12px;font-size:12px;font-weight:700;transition:.2s}.quiet-btn:hover{background:#f8f6ff;border-color:#dcd5ff}.wheel-card{display:flex;flex-direction:column;align-items:center;padding:24px 20px 20px}.wheel-wrap{width:min(100%,430px);aspect-ratio:1;position:relative;display:grid;place-items:center;filter:drop-shadow(0 13px 23px #33265b20)}canvas{width:100%;height:100%;display:block}.pointer{position:absolute;z-index:3;top:-3px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-top:37px solid #28243c;filter:drop-shadow(0 3px 3px #0002)}.hub{position:absolute;z-index:2;width:19%;aspect-ratio:1;border-radius:50%;border:8px solid white;background:#f0edff;box-shadow:0 4px 17px #32265b25;display:grid;place-items:center;color:var(--purple);font-size:clamp(16px,3vw,25px);font-weight:800}.spin{margin-top:12px;border:0;border-radius:15px;padding:13px 30px;min-width:205px;color:white;background:#6755d8;font-size:15px;font-weight:800;box-shadow:0 9px 22px #7661e84a;transition:transform .2s,box-shadow .2s}.spin:hover{transform:translateY(-2px);background:#5846c4;box-shadow:0 13px 27px #7661e85a}.spin:active{transform:scale(.97)}.spin:disabled{opacity:.65;cursor:wait;transform:none}.helper{font-size:10px;color:#a09eaf;margin:9px 0 16px}.result{width:100%;min-height:76px;border:1px dashed #dcd6f6;background:#faf9ff;border-radius:16px;padding:13px 15px;display:flex;align-items:center;gap:12px;transition:background .25s,border-color .25s}.result.winner{background:#f4f1ff;border-style:solid;border-color:#ded7ff}.result-icon{width:43px;height:43px;flex:none;border-radius:14px;background:#eeeaff;display:grid;place-items:center;font-size:20px}.result small{display:block;color:var(--muted);font-size:10px}.result strong{font-size:16px}.result.empty strong{font-size:13px;color:#a7a4b5;font-weight:600}.footer{text-align:center;color:#aaa7b6;font-size:10px;margin-top:23px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#29263d;color:white;padding:10px 16px;border-radius:99px;font-size:12px;box-shadow:0 8px 25px #211c3a33;transition:.25s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}#celebration{position:fixed;inset:0;pointer-events:none;z-index:10}@media(max-width:780px){body{padding:17px 13px max(26px,env(safe-area-inset-bottom))}.topbar{margin-bottom:20px}.layout{grid-template-columns:1fr;gap:16px}.intro{padding:0 3px;text-align:center}.lead{margin-inline:auto}.card{padding:18px}.wheel-card{order:1}.intro{order:2}.wheel-wrap{width:min(88vw,390px)}h1{margin-top:14px}.intro .card{text-align:right}.footer{margin-top:17px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* REDRO brand system: 60% red, 30% black, 10% white */
+:root{--ink:#fff;--muted:#e7e7e7;--purple:#fff;--paper:#111;--bg:#d71920;--line:#3b3b3b;--shadow:0 22px 65px #0005}
+body{background:#d71920;color:#fff;font-size:17px}
+.brand{font-size:19px}.brand-mark{background:#111;color:#fff;box-shadow:none}
+.brand small{color:#fff;font-size:12px}
+.sound-toggle{background:#111;color:#fff;border:1px solid #333;font-size:15px;padding:11px 17px}
+.sound-toggle:hover{background:#242424;border-color:#fff}
+.eyebrow{background:#111;color:#fff;border:1px solid #333;font-size:14px;padding:9px 15px}
+.dot{background:#fff;box-shadow:0 0 0 4px #ffffff35}
+h1{font-size:clamp(44px,6vw,68px);line-height:1.3;letter-spacing:-.7px}
+h1 span{color:#fff;text-decoration:underline;text-decoration-color:#111;text-decoration-thickness:5px;text-underline-offset:8px}
+.lead{color:#fff;font-size:18px;line-height:1.9}
+.card{background:#111;color:#fff;border:1px solid #333;box-shadow:0 20px 55px #0003}
+.card h2{font-size:21px}.sub{font-size:15px;color:#ddd}
+.count{font-size:14px;background:#d71920;color:#fff}
+.textarea{background:#202020;color:#fff;border:1px solid #444;font-size:17px;line-height:1.9;min-height:170px}
+.textarea:focus{border-color:#fff;box-shadow:0 0 0 4px #ffffff25}
+.note{font-size:13px;color:#ccc}
+.quiet-btn{background:#d71920;color:#fff;border:1px solid #d71920;font-size:15px;padding:12px}
+.quiet-btn:hover{background:#b9151b;border-color:#fff}
+.wheel-card{background:#111}
+.wheel-wrap{filter:drop-shadow(0 14px 24px #0007)}
+.pointer{border-top-color:#fff}
+.hub{background:#111;color:#fff;border:7px solid #fff;box-shadow:none;font-size:clamp(19px,3vw,28px)}
+.spin{background:#fff;color:#111;font-size:19px;padding:15px 34px;box-shadow:none;min-height:56px}
+.spin:hover{background:#e8e8e8;color:#111;box-shadow:0 10px 25px #0005}
+.helper{font-size:14px;color:#ddd}
+.result{background:#202020;color:#fff;border:1px dashed #777;min-height:88px}
+.result.winner{background:#292929;border:1px solid #fff}
+.result-icon{background:#d71920;color:#fff;width:49px;height:49px;font-size:23px}
+.result small{color:#ddd;font-size:13px}.result strong{font-size:20px}
+.result.empty strong{font-size:16px;color:#fff}
+.footer{color:#fff;font-size:13px}
+.toast{background:#111;color:#fff;border:1px solid #444;font-size:15px}
+button:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(max-width:780px){h1{font-size:clamp(43px,11vw,58px)}.lead{font-size:17px}.card{padding:20px}.wheel-wrap{width:min(92vw,410px)}.intro .card{text-align:right}}
 </style></head>
 <body>
 <canvas id="celebration"></canvas><main class="shell">
@@ -26,7 +63,7 @@
 <script>
 (()=>{'use strict';
 const canvas=document.getElementById('wheel'),ctx=canvas.getContext('2d'),input=document.getElementById('options'),spinBtn=document.getElementById('spin'),result=document.getElementById('result'),count=document.getElementById('count'),soundToggle=document.getElementById('soundToggle'),toast=document.getElementById('toast');
-const defaults=['نطوّر مشروعنا','نتعلّم شيئاً جديداً','نرتّب أفكارنا','ننجز مهمة مؤجّلة','نجرّب فكرة مبتكرة','نحلّ مشكلة برمجية','نأخذ استراحة لطيفة','نخطّط للخطوة القادمة'],palette=['#7965e9','#f29b83','#5eafaa','#e7b95e','#8098df','#d77eaa','#82b68d','#9b8bd6','#e58e72','#6f9cbd','#c3a16b','#8f9b79'];
+const defaults=['نطوّر مشروعنا','نتعلّم شيئاً جديداً','نرتّب أفكارنا','ننجز مهمة مؤجّلة','نجرّب فكرة مبتكرة','نحلّ مشكلة برمجية','نأخذ استراحة لطيفة','نخطّط للخطوة القادمة'],palette=['#d71920','#111111','#d71920','#ffffff','#111111','#d71920','#111111','#ffffff','#d71920','#111111','#d71920','#111111'];
 let items=defaults.slice(),rotation=0,busy=false,soundOn=true,audio=null,tickAt=0;
 const sfx={tick:typeof Howl==='function'?new Howl({src:['https://assets.mixkit.co/sfx/preview/mixkit-classic-click-1117.mp3'],volume:.2,preload:false}):null,win:typeof Howl==='function'?new Howl({src:['https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3'],volume:.48,preload:false}):null};const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches,center=450,radius=420;
 function draw(){const n=items.length,arc=Math.PI*2/n;ctx.clearRect(0,0,900,900);ctx.save();ctx.translate(center,center);ctx.rotate(rotation);for(let i=0;i<n;i++){const start=-Math.PI/2+i*arc,end=start+arc;ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,radius,start,end);ctx.closePath();ctx.fillStyle=palette[i%palette.length];ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=8;ctx.stroke();ctx.save();ctx.rotate(start+arc/2);ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.shadowColor='#211a4933';ctx.shadowBlur=3;const label=items[i].length>21?items[i].slice(0,20)+'…':items[i];ctx.font='700 '+(n>9?23:28)+'px Cairo, sans-serif';ctx.fillText(label,radius-43,0);ctx.restore()}ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);ctx.strokeStyle='#fff';ctx.lineWidth=12;ctx.stroke();ctx.restore()}
