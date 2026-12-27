@@ -3,7 +3,14 @@
 A lightweight Arabic daily decision wheel. No build step or package installation is required.
 
 ## Run locally
-Open `index.html` in a modern browser, or publish the repository with GitHub Pages.
+Open `index.html` in a modern browser.
+
+## Publish with GitHub Pages
+1. Open the repository **Settings → Pages**.
+2. Under **Build and deployment**, choose **GitHub Actions** as the source.
+3. Push to `main` (or run the **Deploy Redro Daily Wheel** workflow manually from Actions).
+
+The workflow publishes the root folder automatically.
 
 ## Features
 - Responsive Arabic RTL interface with Cairo typography.
